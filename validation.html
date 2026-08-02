@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Data Validation Approach — Guidanz App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .golden-main-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Top Navigation Bar */
+        .app-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .app-nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .app-nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-tab-btn {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab-btn:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: rgba(56, 189, 248, 0.4);
+            color: #38bdf8;
+        }
+
+        .nav-tab-btn.active {
+            background: rgba(225, 29, 72, 0.2);
+            border-color: rgba(225, 29, 72, 0.6);
+            color: #f43f5e;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .page-header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Section Cards */
+        .val-section-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .val-section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 1.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* 5-Step Process Flow Grid */
+        .step-flow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .step-flow-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.25rem;
+            position: relative;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: #38bdf8;
+            color: #0f172a;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Interactive Simulator Grid */
+        .sim-container {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 2rem;
+            align-items: start;
+            margin-top: 1.5rem;
+        }
+
+        .sim-controls-card {
+            background: #090d16;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .sim-controls-card h3 {
+            margin: 0 0 1rem 0;
+            font-size: 1.1rem;
+            color: #38bdf8;
+        }
+
+        .device-selector-btn {
+            width: 100%;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .device-selector-btn:hover {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .device-selector-btn.active {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .device-selector-btn.defect {
+            border-color: #f43f5e;
+            background: rgba(244, 63, 94, 0.15);
+            color: #f43f5e;
+        }
+
+        /* Results Display Card */
+        .results-box {
+            background: #090d16;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .verdict-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.25rem;
+        }
+
+        .verdict-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 800;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        .verdict-pill.pass {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #22c55e;
+        }
+
+        .verdict-pill.fail {
+            background: rgba(244, 63, 94, 0.2);
+            border: 1px solid #f43f5e;
+            color: #f43f5e;
+        }
+
+        .math-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            margin: 1rem 0;
+        }
+
+        .math-table th {
+            text-align: left;
+            padding: 0.6rem;
+            background: rgba(30, 41, 59, 0.8);
+            color: #38bdf8;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .math-table td {
+            padding: 0.6rem;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .math-table tr.highlight td {
+            background: rgba(56, 189, 248, 0.08);
+            color: #f8fafc;
+            font-weight: 700;
+        }
+
+        .formula-card {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #a855f7;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 850px) {
+            .sim-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="golden-main-container">
+        
+        <!-- TOP NAVIGATION BAR -->
+        <nav class="app-navbar">
+            <div class="app-nav-brand">
+                <span>⚡ Guidanz AUTOMATION</span>
+            </div>
+            <div class="app-nav-links">
+                <a href="index.html" class="nav-tab-btn">Blueprint Specification</a>
+                <a href="validation.html" class="nav-tab-btn active">Validation Approach</a>
+            </div>
+        </nav>
+
+        <!-- PAGE HEADER -->
+        <header class="page-header">
+            <h1>Golden Data Validation Approach</h1>
+            <p>How the recorded Golden Data signature is used to validate UI element bounds, position vectors, and layout integrity across diverse target Android screens.</p>
+        </header>
+
+    <div class="val-container">
+
+        <!-- SECTION 1: VISUAL BRANCHING FLOWCHART TREE -->
+        <section class="val-section-card">
+            <h2 class="val-section-title" style="justify-content: center; margin-bottom: 0.5rem;">
+                <span>🔀 Golden Data Validation Algorithm Flowchart</span>
+            </h2>
+            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 2.5rem; text-align: center;">
+                Cross-screen validation engine decision tree evaluating target Android phone dumps using adaptive IF / ELSE branch logic:
+            </p>
+
+            <!-- TREE CONTAINER -->
+            <div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0;">
+
+                <!-- ================= NODE 1: STEP 1 ================= -->
+                <div style="width: 460px; background: rgba(30, 41, 59, 0.9); border: 2px solid #38bdf8; border-radius: 14px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 20px rgba(56, 189, 248, 0.2); position: relative; z-index: 2;">
+                    <span style="background: #0284c7; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; text-transform: uppercase;">ENTRY NODE</span>
+                    <h3 style="color: #38bdf8; font-size: 1.1rem; margin: 0.4rem 0 0.2rem 0;">STEP 1: Target XML Existence Check</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">Search target XML dump for target icon ID (<code>imageViewMenu</code>)</p>
+                </div>
+
+                <!-- SPLIT ARROW 1 -->
+                <div style="width: 100%; display: flex; justify-content: center; position: relative; height: 45px;">
+                    <div style="width: 2px; height: 18px; background: #38bdf8;"></div>
+                    <div style="position: absolute; top: 18px; width: 460px; height: 2px; background: #38bdf8;"></div>
+                    <div style="position: absolute; top: 18px; left: calc(50% - 230px); width: 2px; height: 27px; background: #ef4444;"></div>
+                    <div style="position: absolute; top: 18px; right: calc(50% - 230px); width: 2px; height: 27px; background: #22c55e;"></div>
+                </div>
+
+                <!-- BRANCH LEVEL 1 -->
+                <div style="width: 100%; display: flex; justify-content: space-between; gap: 2rem; margin-bottom: 1rem;">
+                    <!-- Left Fail Branch -->
+                    <div style="flex: 1; background: rgba(239, 68, 68, 0.12); border: 2px solid #ef4444; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.15);">
+                        <strong style="color: #f87171; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">IF NOT FOUND ➔ TERMINATE</strong>
+                        <span style="color: #fca5a5; font-size: 0.82rem; font-weight: bold; background: rgba(220, 38, 38, 0.3); padding: 4px 12px; border-radius: 6px; display: inline-block;">🔴 Issue FAIL ("Element Missing")</span>
+                    </div>
+
+                    <!-- Right Pass Branch -->
+                    <div style="flex: 1; background: rgba(34, 197, 94, 0.12); border: 2px solid #22c55e; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.15);">
+                        <strong style="color: #4ade80; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">ELSE (FOUND) ➔ PROCEED</strong>
+                        <span style="color: #86efac; font-size: 0.82rem;">Continue to Step 2 (Overlap Check)</span>
+                    </div>
+                </div>
+
+                <!-- CONNECTING LINE FROM STEP 1 RIGHT BRANCH TO STEP 2 CENTER -->
+                <div style="width: 100%; height: 30px; position: relative;">
+                    <div style="position: absolute; top: 0; left: calc(75% + 6px); width: 2px; height: 15px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: calc(25% + 6px); height: 2px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: 2px; height: 15px; background: #22c55e;"></div>
+                </div>
+
+                <!-- ================= NODE 2: STEP 2 ================= -->
+                <div style="width: 460px; background: rgba(30, 41, 59, 0.9); border: 2px solid #ef4444; border-radius: 14px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2); position: relative; z-index: 2;">
+                    <span style="background: #dc2626; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; text-transform: uppercase;">EARLY DEFECT TEST</span>
+                    <h3 style="color: #f87171; font-size: 1.1rem; margin: 0.4rem 0 0.2rem 0;">STEP 2: Overlap Defect Check</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">Test if target icon bounding box overlaps neighbor elements (Title/text)</p>
+                </div>
+
+                <!-- SPLIT ARROW 2 -->
+                <div style="width: 100%; display: flex; justify-content: center; position: relative; height: 45px;">
+                    <div style="width: 2px; height: 18px; background: #ef4444;"></div>
+                    <div style="position: absolute; top: 18px; width: 460px; height: 2px; background: #ef4444;"></div>
+                    <div style="position: absolute; top: 18px; left: calc(50% - 230px); width: 2px; height: 27px; background: #ef4444;"></div>
+                    <div style="position: absolute; top: 18px; right: calc(50% - 230px); width: 2px; height: 27px; background: #22c55e;"></div>
+                </div>
+
+                <!-- BRANCH LEVEL 2 -->
+                <div style="width: 100%; display: flex; justify-content: space-between; gap: 2rem; margin-bottom: 1rem;">
+                    <!-- Left Fail Branch -->
+                    <div style="flex: 1; background: rgba(239, 68, 68, 0.12); border: 2px solid #ef4444; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.15);">
+                        <strong style="color: #f87171; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">IF OVERLAPPING ➔ TERMINATE</strong>
+                        <span style="color: #fca5a5; font-size: 0.82rem; font-weight: bold; background: rgba(220, 38, 38, 0.3); padding: 4px 12px; border-radius: 6px; display: inline-block;">🔴 Issue FAIL ("Overlap Defect")</span>
+                    </div>
+
+                    <!-- Right Pass Branch -->
+                    <div style="flex: 1; background: rgba(34, 197, 94, 0.12); border: 2px solid #22c55e; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.15);">
+                        <strong style="color: #4ade80; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">ELSE (NO OVERLAP) ➔ PROCEED</strong>
+                        <span style="color: #86efac; font-size: 0.82rem;">Continue to Step 3 (Layout Classification)</span>
+                    </div>
+                </div>
+
+                <!-- CONNECTING LINE FROM STEP 2 RIGHT BRANCH TO STEP 3 CENTER -->
+                <div style="width: 100%; height: 30px; position: relative;">
+                    <div style="position: absolute; top: 0; left: calc(75% + 6px); width: 2px; height: 15px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: calc(25% + 6px); height: 2px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: 2px; height: 15px; background: #ec4899;"></div>
+                </div>
+
+                <!-- ================= NODE 3: STEP 3 LAYOUT CATEGORIES ================= -->
+                <div style="width: 520px; background: rgba(30, 41, 59, 0.9); border: 2px solid #ec4899; border-radius: 14px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 20px rgba(236, 72, 153, 0.2); position: relative; z-index: 2;">
+                    <span style="background: #db2777; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; text-transform: uppercase;">LAYOUT CLASSIFICATION</span>
+                    <h3 style="color: #f472b6; font-size: 1.1rem; margin: 0.4rem 0 0.2rem 0;">STEP 3: Layout Type Classification</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">Classifies target layout into Simple Layout vs Dynamic/Wrapping Layout</p>
+                </div>
+
+                <!-- SPLIT ARROW 3 -->
+                <div style="width: 100%; display: flex; justify-content: center; position: relative; height: 45px;">
+                    <div style="width: 2px; height: 18px; background: #ec4899;"></div>
+                    <div style="position: absolute; top: 18px; width: 700px; height: 2px; background: #ec4899;"></div>
+                    <div style="position: absolute; top: 18px; left: calc(50% - 350px); width: 2px; height: 27px; background: #38bdf8;"></div>
+                    <div style="position: absolute; top: 18px; right: calc(50% - 350px); width: 2px; height: 27px; background: #eab308;"></div>
+                </div>
+
+                <!-- BRANCH LEVEL 3: LAYOUT CATEGORY LISTS -->
+                <div style="width: 100%; display: flex; justify-content: space-between; gap: 1.5rem; margin-bottom: 1rem;">
+                    <!-- Left: Simple Layouts Block -->
+                    <div style="flex: 1; background: rgba(56, 189, 248, 0.1); border: 2px solid #38bdf8; border-radius: 12px; padding: 1rem; text-align: left; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.15);">
+                        <strong style="color: #38bdf8; font-size: 0.92rem; display: block; margin-bottom: 0.4rem;">IF Simple Layout Categories ➔</strong>
+                        <p style="color: #cbd5e1; font-size: 0.78rem; margin: 0 0 0.5rem 0; line-height: 1.4;">
+                            <em>Icon position does NOT move down or scroll left/right:</em>
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #7dd3fc;">• <code>HEADER_REL</code> (Top Toolbar / App Header)</span>
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #7dd3fc;">• <code>CARD_BODY_REL</code> (Material Card Content)</span>
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #7dd3fc;">• <code>BOTTOM_NAV_REL</code> (Fixed Tab Navigation)</span>
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #7dd3fc;">• <code>FIXED_DP_MARGIN</code> / <code>PERCENTAGE_GUIDELINE</code></span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic / Wrapping Layouts Block -->
+                    <div style="flex: 1; background: rgba(234, 179, 8, 0.1); border: 2px solid #eab308; border-radius: 12px; padding: 1rem; text-align: left; box-shadow: 0 4px 15px rgba(234, 179, 8, 0.15);">
+                        <strong style="color: #fde047; font-size: 0.92rem; display: block; margin-bottom: 0.4rem;">ELSE IF Dynamic / Wrapping Categories ➔</strong>
+                        <p style="color: #cbd5e1; font-size: 0.78rem; margin: 0 0 0.5rem 0; line-height: 1.4;">
+                            <em>Layout wraps down or scrolls dynamically:</em>
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(234, 179, 8, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #fef08a;">• <code>LIST_REL</code> (RecyclerView / Dynamic Scrolling List)</span>
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(234, 179, 8, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #fef08a;">• <code>FLEX_GRID</code> (Flexbox / FlowRow Auto-Wrap Line)</span>
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(234, 179, 8, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #fef08a;">• <code>SLIDE_SHEET_OVERLAY</code> (Modal Bottom Sheet)</span>
+                            <span style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(234, 179, 8, 0.3); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; color: #fef08a;">• <code>FAB_OVERLAY</code> (Floating Viewport Button)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MERGE ARROW DOWN TO STEP 4 -->
+                <div style="width: 100%; display: flex; justify-content: center; position: relative; height: 45px;">
+                    <div style="position: absolute; top: 0; left: calc(50% - 250px); width: 2px; height: 18px; background: #38bdf8;"></div>
+                    <div style="position: absolute; top: 0; right: calc(50% - 250px); width: 2px; height: 18px; background: #eab308;"></div>
+                    <div style="position: absolute; top: 18px; width: 500px; height: 2px; background: #a855f7;"></div>
+                    <div style="position: absolute; top: 18px; left: 50%; width: 2px; height: 27px; background: #a855f7;"></div>
+                </div>
+
+                <!-- ================= NODE 4: STEP 4 ================= -->
+                <div style="width: 520px; background: rgba(30, 41, 59, 0.9); border: 2px solid #a855f7; border-radius: 14px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 20px rgba(168, 85, 247, 0.2); position: relative; z-index: 2;">
+                    <span style="background: #7e22ce; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; text-transform: uppercase;">PLACEMENT vs ORDER CHECK</span>
+                    <h3 style="color: #c084fc; font-size: 1.1rem; margin: 0.4rem 0 0.2rem 0;">STEP 4: Placement Strategy vs Element Order Check</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0 0 0.75rem 0;">Executes specific rule based on Step 3 layout classification:</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.88rem; text-align: left;">
+                        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 0.75rem;">
+                            <strong style="color: #38bdf8; font-size: 0.78rem;">FOR SIMPLE LAYOUTS:</strong>
+                            <p style="color: #cbd5e1; font-size: 0.75rem; margin: 0.2rem 0 0 0; line-height: 1.4;">
+                                Validate <strong>HOW it is placed</strong> (checking fixed DP offset, percentage location, or stretched spacing).
+                            </p>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 8px; padding: 0.75rem;">
+                            <strong style="color: #fde047; font-size: 0.78rem;">FOR DYNAMIC LAYOUTS:</strong>
+                            <p style="color: #cbd5e1; font-size: 0.75rem; margin: 0.2rem 0 0 0; line-height: 1.4;">
+                                Validate <strong>Element Order</strong> (if icon wrapped down, verify DOM element order & sequence inside container).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPLIT ARROW 4 -->
+                <div style="width: 100%; display: flex; justify-content: center; position: relative; height: 45px;">
+                    <div style="width: 2px; height: 18px; background: #a855f7;"></div>
+                    <div style="position: absolute; top: 18px; width: 460px; height: 2px; background: #a855f7;"></div>
+                    <div style="position: absolute; top: 18px; left: calc(50% - 230px); width: 2px; height: 27px; background: #ef4444;"></div>
+                    <div style="position: absolute; top: 18px; right: calc(50% - 230px); width: 2px; height: 27px; background: #22c55e;"></div>
+                </div>
+
+                <!-- BRANCH LEVEL 4 -->
+                <div style="width: 100%; display: flex; justify-content: space-between; gap: 2rem; margin-bottom: 1rem;">
+                    <!-- Left Fail Branch -->
+                    <div style="flex: 1; background: rgba(239, 68, 68, 0.12); border: 2px solid #ef4444; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.15);">
+                        <strong style="color: #f87171; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">IF PLACEMENT/ORDER FAILS ➔ TERMINATE</strong>
+                        <span style="color: #fca5a5; font-size: 0.82rem; font-weight: bold; background: rgba(220, 38, 38, 0.3); padding: 4px 12px; border-radius: 6px; display: inline-block;">🔴 Issue FAIL ("Layout Placement Error")</span>
+                    </div>
+
+                    <!-- Right Pass Branch -->
+                    <div style="flex: 1; background: rgba(34, 197, 94, 0.12); border: 2px solid #22c55e; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.15);">
+                        <strong style="color: #4ade80; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">ELSE (PLACEMENT VALID) ➔ PROCEED</strong>
+                        <span style="color: #86efac; font-size: 0.82rem;">Continue to Step 5 (Parent Check)</span>
+                    </div>
+                </div>
+
+                <!-- CONNECTING LINE FROM STEP 4 RIGHT BRANCH TO STEP 5 CENTER -->
+                <div style="width: 100%; height: 30px; position: relative;">
+                    <div style="position: absolute; top: 0; left: calc(75% + 6px); width: 2px; height: 15px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: calc(25% + 6px); height: 2px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: 2px; height: 15px; background: #a855f7;"></div>
+                </div>
+
+                <!-- ================= NODE 5: STEP 5 RECURSIVE PARENT CHECK ================= -->
+                <div style="width: 520px; background: rgba(30, 41, 59, 0.9); border: 2px solid #a855f7; border-radius: 14px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 20px rgba(168, 85, 247, 0.25); position: relative; z-index: 2;">
+                    <span style="background: #7e22ce; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; text-transform: uppercase;">RECURSIVE PARENT TEST</span>
+                    <h3 style="color: #c084fc; font-size: 1.1rem; margin: 0.4rem 0 0.2rem 0;">STEP 5: Recursive Parent Hierarchy Check</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">Run placement/order check recursively for parent containers up the XML tree (e.g. <code>titleLayout</code> ➔ <code>action_bar</code>)</p>
+                </div>
+
+                <!-- SPLIT ARROW 5 -->
+                <div style="width: 100%; display: flex; justify-content: center; position: relative; height: 45px;">
+                    <div style="width: 2px; height: 18px; background: #a855f7;"></div>
+                    <div style="position: absolute; top: 18px; width: 460px; height: 2px; background: #a855f7;"></div>
+                    <div style="position: absolute; top: 18px; left: calc(50% - 230px); width: 2px; height: 27px; background: #ef4444;"></div>
+                    <div style="position: absolute; top: 18px; right: calc(50% - 230px); width: 2px; height: 27px; background: #22c55e;"></div>
+                </div>
+
+                <!-- BRANCH LEVEL 5 -->
+                <div style="width: 100%; display: flex; justify-content: space-between; gap: 2rem; margin-bottom: 1rem;">
+                    <!-- Left Fail Branch -->
+                    <div style="flex: 1; background: rgba(239, 68, 68, 0.12); border: 2px solid #ef4444; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.15);">
+                        <strong style="color: #f87171; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">IF PARENT CHECK FAILS ➔ TERMINATE</strong>
+                        <span style="color: #fca5a5; font-size: 0.82rem; font-weight: bold; background: rgba(220, 38, 38, 0.3); padding: 4px 12px; border-radius: 6px; display: inline-block;">🔴 Issue FAIL ("Parent Misaligned")</span>
+                    </div>
+
+                    <!-- Right Pass Branch -->
+                    <div style="flex: 1; background: rgba(34, 197, 94, 0.12); border: 2px solid #22c55e; border-radius: 12px; padding: 1rem; text-align: center; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.15);">
+                        <strong style="color: #4ade80; font-size: 0.9rem; display: block; margin-bottom: 0.3rem;">ELSE (PARENT VALID) ➔ PROCEED</strong>
+                        <span style="color: #86efac; font-size: 0.82rem;">Continue to Step 6 (Final Verdict)</span>
+                    </div>
+                </div>
+
+                <!-- CONNECTING LINE FROM STEP 5 RIGHT BRANCH TO STEP 6 CENTER -->
+                <div style="width: 100%; height: 30px; position: relative;">
+                    <div style="position: absolute; top: 0; left: calc(75% + 6px); width: 2px; height: 15px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: calc(25% + 6px); height: 2px; background: #22c55e;"></div>
+                    <div style="position: absolute; top: 15px; left: 50%; width: 2px; height: 15px; background: #22c55e;"></div>
+                </div>
+
+                <!-- ================= NODE 6: STEP 6 FINAL VERDICT ================= -->
+                <div style="width: 520px; background: rgba(30, 41, 59, 0.9); border: 2px solid #22c55e; border-radius: 14px; padding: 1.2rem; text-align: center; box-shadow: 0 4px 20px rgba(34, 197, 94, 0.25); position: relative; z-index: 2;">
+                    <span style="background: #16a34a; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; text-transform: uppercase;">FINAL RESULT</span>
+                    <h3 style="color: #4ade80; font-size: 1.1rem; margin: 0.4rem 0 0.6rem 0;">STEP 6: Final Verdict Decision</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; border-radius: 8px; padding: 0.85rem;">
+                            <strong style="color: #4ade80; font-size: 1rem; display: block; margin-bottom: 0.25rem;">🟢 ISSUE PASS</strong>
+                            <p style="color: #cbd5e1; font-size: 0.78rem; margin: 0;">Target existence, overlap, layout placement/order, and recursive parent checks passed cleanly.</p>
+                        </div>
+                        <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; border-radius: 8px; padding: 0.85rem;">
+                            <strong style="color: #f87171; font-size: 1rem; display: block; margin-bottom: 0.25rem;">🔴 ISSUE FAIL</strong>
+                            <p style="color: #cbd5e1; font-size: 0.78rem; margin: 0;">Any prior step failed (missing element, overlap defect, placement error, or parent misalignment).</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

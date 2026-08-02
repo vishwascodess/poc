@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Data Specification — Guidanz App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Clean Static Golden Data Page Styles */
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .golden-main-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .static-header {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(225, 29, 72, 0.15);
+            border: 1px solid rgba(225, 29, 72, 0.4);
+            color: #f43f5e;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .static-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f43f5e, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .static-header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .section-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title span.icon {
+            font-size: 1.6rem;
+        }
+
+        .explanation-text {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Screen Display Grid */
+        .screen-dump-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 2rem;
+            align-items: start;
+            margin-top: 1.5rem;
+        }
+
+        .static-phone-frame {
+            width: 320px;
+            border: 12px solid #1e293b;
+            border-radius: 36px;
+            background: #000;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(244, 63, 94, 0.4);
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .static-phone-screen {
+            width: 100%;
+            display: block;
+            position: relative;
+        }
+
+        .static-phone-screen img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Target Bounding Overlay for Guidanz Menu Icon */
+        .static-target-overlay {
+            position: absolute;
+            top: 4.8%;
+            right: 4.5%;
+            width: 11.5%;
+            height: 4.2%;
+            border: 3px solid #22c55e;
+            background: rgba(34, 197, 94, 0.25);
+            box-shadow: 0 0 15px #22c55e;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .overlay-badge-tag {
+            position: absolute;
+            top: -28px;
+            right: 0;
+            background: #22c55e;
+            color: #052e16;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        /* Code Dump Box */
+        .code-dump-card {
+            background: #090d16;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            max-height: 520px;
+            overflow-y: auto;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .code-dump-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Bright Highlighting for Target XML Node */
+        .xml-target-highlight {
+            background: rgba(34, 197, 94, 0.2);
+            border-left: 4px solid #22c55e;
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            color: #86efac;
+            font-weight: 700;
+            display: block;
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+        }
+
+        /* Parameter Grid */
+        .params-spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .param-spec-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .param-spec-card h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+            color: #f43f5e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .param-spec-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .param-value-tag {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: #f43f5e;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        /* Explanation Box Cards */
+        .explain-concept-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .explain-concept-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #38bdf8;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .formula-box {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #a855f7;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+
+        .mode-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .mode-item-box {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .mode-item-box .mode-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: #22c55e;
+            margin-bottom: 0.35rem;
+        }
+
+        .mode-item-box p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 850px) {
+            .screen-dump-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="golden-main-container">
+        
+        <!-- TOP NAVIGATION BAR -->
+        <nav class="app-navbar" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="app-nav-brand" style="display: flex; align-items: center; gap: 0.75rem; font-size: 1.25rem; font-weight: 800; color: #fff;">
+                <span>⚡ Guidanz AUTOMATION</span>
+            </div>
+            <div class="app-nav-links" style="display: flex; gap: 1rem;">
+                <a href="index.html" class="nav-tab-btn active" style="background: rgba(225, 29, 72, 0.2); border: 1px solid rgba(225, 29, 72, 0.6); color: #f43f5e; padding: 0.5rem 1.2rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; text-decoration: none;">Blueprint Specification</a>
+                <a href="validation.html" class="nav-tab-btn" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; padding: 0.5rem 1.2rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; text-decoration: none;">Validation Approach</a>
+            </div>
+        </nav>
+
+        <!-- HEADER -->
+        <header class="static-header">
+            <div class="brand-pill">
+                <span>🔴 Guidanz MOBILE APP REFERENCE</span>
+            </div>
+            <h1>Golden Data Blueprint Specification</h1>
+            <p>Static baseline specification and UI hierarchy extraction reference for Guidanz Android Mobile App UI elements.</p>
+        </header>
+
+        <!-- SECTION 1: WHAT IS GOLDEN DATA & HOW IT IS RECORDED -->
+        <section class="section-card">
+            <h2 class="section-title">
+                <span class="icon">💡</span>
+                <span>1. What is Golden Data & How It Is Recorded?</span>
+            </h2>
+            <p class="explanation-text">
+                <strong>Golden Data</strong> is a structural architectural blueprint recorded from a reference baseline Android device (e.g. Google Pixel 4a / Pixel 9a). Instead of taking a plain static picture (which changes across screen sizes and densities), Golden Data captures how a target element is anchored inside its parent layout container, its relative position percentages (Width % and Height %), density-independent size in DP units, and raw Accessibility Node Tree attributes.
+            </p>
+            <p class="explanation-text" style="margin-bottom: 0;">
+                <strong>Recording Mechanism for Guidanz:</strong> The Android Accessibility UI Automator tree of the Guidanz app screen is dumped via ADB. The element's bounding box is mapped relative to its parent container box (e.g. <code>txtvwMastheadTitle Container</code> or <code>rvwB1gSignOnType</code>) and converted into resolution-independent DP bounds.
+            </p>
+        </section>
+
+        <!-- SECTION 2: FULL Guidanz UI HIERARCHY & TARGET HIGHLIGHT -->
+        <section class="section-card">
+            <h2 class="section-title">
+                <span class="icon">🌲</span>
+                <span>2. Full Guidanz UI Hierarchy XML & Target Highlight</span>
+            </h2>
+            <p class="explanation-text">
+                Full raw Android UI Automator Accessibility Node XML tree dumped from the <strong>Guidanz Mobile Application</strong> (`com.guidanz`) on Google Pixel 4a (720x1600 px, 420 DPI). The target element being recorded—<strong>Guidanz Navigation Menu Icon (<code>imageViewMenu</code>)</strong>—is brightly highlighted below.
+            </p>
+
+            <div class="screen-dump-grid">
+                <!-- Phone Display Frame -->
+                <div class="static-phone-frame">
+                    <div class="static-phone-screen">
+                        <img src="guidanz_app_screen.png" alt="Guidanz Mobile App Screen">
+                        <!-- Highlighted Target Box around Guidanz Menu Icon -->
+                        <div class="static-target-overlay">
+                            <span class="overlay-badge-tag">TARGET: imageViewMenu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full UI Hierarchy XML Dump -->
+                <div>
+                    <div class="code-dump-title">
+                        <span>📄 Full UI Automator Accessibility XML Tree Dump</span>
+                        <span style="color: #22c55e;">🎯 TARGET NODE HIGHLIGHTED GREEN</span>
+                    </div>
+                    <div class="code-dump-card">
+<pre style="margin: 0;"><span style="color: #64748b;">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span style="color: #f472b6;">&lt;hierarchy</span> <span style="color: #38bdf8;">rotation</span>=<span style="color: #a5f3fc;">"0"</span><span style="color: #f472b6;">&gt;</span>
+  <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.FrameLayout"</span> <span style="color: #38bdf8;">package</span>=<span style="color: #a5f3fc;">"com.guidanz"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,0][1080,2340]"</span><span style="color: #f472b6;">&gt;</span>
+    <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.LinearLayout"</span> <span style="color: #38bdf8;">package</span>=<span style="color: #a5f3fc;">"com.guidanz"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,0][1080,2340]"</span><span style="color: #f472b6;">&gt;</span>
+      <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/decor_content_parent"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.view.ViewGroup"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,0][1080,2340]"</span><span style="color: #f472b6;">&gt;</span>
+        
+        <span style="color: #64748b;">&lt;!-- Top Action Bar Container --&gt;</span>
+        <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/action_bar_container"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.FrameLayout"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,100][1080,258]"</span><span style="color: #f472b6;">&gt;</span>
+          <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/action_bar"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.view.ViewGroup"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,100][1080,258]"</span><span style="color: #f472b6;">&gt;</span>
+            <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/titleLayout"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.RelativeLayout"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,100][1080,258]"</span><span style="color: #f472b6;">&gt;</span>
+              <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">text</span>=<span style="color: #a5f3fc;">"Guidanz"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/txtvwMastheadTitle"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.TextView"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,145][1080,213]"</span> <span style="color: #f472b6;">/&gt;</span>
+              
+<div class="xml-target-highlight">  🎯 &lt;node index="1" resource-id="com.guidanz:id/imageViewMenu" 
+        class="android.widget.FrameLayout" package="com.guidanz" 
+        bounds="[965,131][1080,226]" clickable="true" enabled="true"&gt;
+      &lt;node index="0" text="" resource-id="com.guidanz:id/txtvwMenu" 
+            class="android.widget.TextView" bounds="[965,131][1055,226]" /&gt;
+    &lt;/node&gt;</div>            <span style="color: #f472b6;">&lt;/node&gt;</span>
+          <span style="color: #f472b6;">&lt;/node&gt;</span>
+        <span style="color: #f472b6;">&lt;/node&gt;</span>
+
+        <span style="color: #64748b;">&lt;!-- Body WebView Scroll Area --&gt;</span>
+        <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"1"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"android:id/content"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.FrameLayout"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,158][1080,2340]"</span><span style="color: #f472b6;">&gt;</span>
+          <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/swiperefresh"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.view.ViewGroup"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,258][1080,2205]"</span><span style="color: #f472b6;">&gt;</span>
+            <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"0"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/wvAboutA1"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.webkit.WebView"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,258][1080,2064]"</span> <span style="color: #f472b6;">/&gt;</span>
+            <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"1"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/layoutA1Continue"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.RelativeLayout"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,2064][1080,2205]"</span><span style="color: #f472b6;">&gt;</span>
+              <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">text</span>=<span style="color: #a5f3fc;">"Continue"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"com.guidanz:id/txtvwContinueA1"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.widget.TextView"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[402,2100][604,2168]"</span> <span style="color: #f472b6;">/&gt;</span>
+            <span style="color: #f472b6;">&lt;/node&gt;</span>
+          <span style="color: #f472b6;">&lt;/node&gt;</span>
+        <span style="color: #f472b6;">&lt;/node&gt;</span>
+        
+        <span style="color: #64748b;">&lt;!-- Bottom Navigation Bar --&gt;</span>
+        <span style="color: #f472b6;">&lt;node</span> <span style="color: #38bdf8;">index</span>=<span style="color: #a5f3fc;">"1"</span> <span style="color: #38bdf8;">resource-id</span>=<span style="color: #a5f3fc;">"android:id/navigationBarBackground"</span> <span style="color: #38bdf8;">class</span>=<span style="color: #a5f3fc;">"android.view.View"</span> <span style="color: #38bdf8;">bounds</span>=<span style="color: #a5f3fc;">"[0,2205][1080,2340]"</span> <span style="color: #f472b6;">/&gt;</span>
+      <span style="color: #f472b6;">&lt;/node&gt;</span>
+    <span style="color: #f472b6;">&lt;/node&gt;</span>
+  <span style="color: #f472b6;">&lt;/node&gt;</span>
+<span style="color: #f472b6;">&lt;/hierarchy&gt;</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: EXTRACTED GOLDEN DATA PARAMETERS CONSIDERED (DETAILED BREAKDOWN) -->
+        <section class="section-card">
+            <h2 class="section-title">
+                <span class="icon">🔍</span>
+                <span>3. Detailed Analysis of All Extracted Golden Data Parameters</span>
+            </h2>
+            <p class="explanation-text">
+                Every Golden Data blueprint records 6 core parameters. Below is the detailed breakdown, technical specification, and why each parameter is required:
+            </p>
+
+            <div class="params-spec-grid">
+                <!-- Param 1 -->
+                <div class="param-spec-card">
+                    <h4>🆔 1. Element & Class Identifier</h4>
+                    <p>Guidanz XML Resource ID and Widget Class Name.</p>
+                    <div class="param-value-tag">id: imageViewMenu | ImageView</div>
+                </div>
+
+                <!-- Param 2 -->
+                <div class="param-spec-card">
+                    <h4>📦 2. Parent Container Anchor</h4>
+                    <p>The immediate parent layout box containing the Guidanz icon.</p>
+                    <div class="param-value-tag">Parent: txtvwMastheadTitle Container</div>
+                </div>
+
+                <!-- Param 3 -->
+                <div class="param-spec-card">
+                    <h4>🎯 3. Container Relative Position</h4>
+                    <p>Percentage distance (Width % & Height %) inside parent container box.</p>
+                    <div class="param-value-tag">(Width %, Height %) = (94%, 10%)</div>
+                </div>
+
+                <!-- Param 4 -->
+                <div class="param-spec-card">
+                    <h4>📐 4. DP Density Sizing</h4>
+                    <p>Density-independent width & height in DP units.</p>
+                    <div class="param-value-tag">28dp × 28dp (73px @ 420 DPI)</div>
+                </div>
+
+                <div class="param-spec-card">
+                    <h4>🔀 5. Layout Classification Category</h4>
+                    <p>Layout type classification — determines which validation rule is applied (Placement Check vs Element Order Check).</p>
+                    <div class="param-value-tag">Category: SIMPLE → HEADER_REL</div>
+                </div>
+
+                <!-- Param 6 -->
+                <div class="param-spec-card">
+                    <h4>📱 6. Baseline Display Metadata</h4>
+                    <p>Reference phone resolution, density, and insets.</p>
+                    <div class="param-value-tag">720×1600 px | 420 DPI</div>
+                </div>
+            </div>
+
+            <!-- DETAILED EXPLANATION CARD 1: ELEMENT & CLASS IDENTIFIER -->
+            <div class="explain-concept-card">
+                <div class="explain-concept-header">
+                    <span>🆔 1. Element & Class Identifier (`resource_id` & `view_class`)</span>
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    <strong>Layman Explanation:</strong> Think of this as the target icon's unique Name & ID Card in the Guidanz application. In Android code, developers give every button a unique name like <code>com.guidanz:id/imageViewMenu</code> and specify what type of widget it is (e.g. <code>android.widget.ImageView</code> for icons or <code>android.widget.Button</code> for clickable buttons).
+                </p>
+                <div class="formula-box">
+                    <strong>XML Extraction:</strong><br>
+                    resource_id = "com.guidanz:id/imageViewMenu"<br>
+                    view_class = "android.widget.ImageView"<br>
+                    content_desc = "Guidanz Menu Navigation" (Accessibility Fallback Text)
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0;">
+                    <strong>Why It Matters:</strong> Uniquely locates the target menu icon in the Android View Tree without relying on pixel coordinates that change across screens. If the developer changes the XML ID in a future release, the <code>content-desc</code> accessibility text acts as a fallback identifier!
+                </p>
+            </div>
+
+            <!-- DETAILED EXPLANATION CARD 2: PARENT CONTAINER ANCHOR -->
+            <div class="explain-concept-card">
+                <div class="explain-concept-header">
+                    <span>📦 2. Parent Container Anchor (`parent_container_id`)</span>
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    <strong>Layman Explanation:</strong> Android screens are built like nested boxes inside boxes (Layouts inside Layouts). UI elements in Android do NOT move relative to the full phone screen—they move relative to their immediate parent container box!
+                </p>
+                <div class="formula-box">
+                    <strong>Container Hierarchy Chain:</strong><br>
+                    DecorView Root ➔ FrameLayout ➔ RelativeLayout [txtvwMastheadTitle_Container] ➔ Target [imageViewMenu]
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0;">
+                    <strong>Why It Matters:</strong> For the Guidanz Menu Icon, its parent container is the Red Header Bar (<code>txtvwMastheadTitle_Container</code>). Measuring relative to the Red Header Bar ensures that even if the body area scrolls or resizes, the menu icon stays perfectly anchored to its parent header box!
+                </p>
+            </div>
+
+            <!-- DETAILED EXPLANATION CARD 3: CONTAINER RELATIVE POSITION -->
+            <div class="explain-concept-card">
+                <div class="explain-concept-header">
+                    <span>🎯 3. Container Relative Position (Width % & Height %)</span>
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    <strong>Simple Explanation:</strong> When you open the Guidanz app on a bigger phone screen, the Red Header Bar grows wider! If we saved a fixed pixel position like 640px, the icon would get stuck near the middle of the screen on a wide phone.
+                </p>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    Instead, <strong>Container Relative Position</strong> measures the <strong>percentage location (from 0% to 100%)</strong> of the icon inside its parent header bar:
+                </p>
+
+                <div class="formula-box">
+                    <strong>Simple Position Breakdown:</strong><br>
+                    - Horizontal Position: <strong>94%</strong> across the header bar width<br>
+                    - Vertical Position: <strong>10%</strong> down from the header bar top
+                </div>
+
+                <p class="explanation-text" style="margin-bottom: 0;">
+                    <strong>Why It Matters:</strong> On ANY phone screen size, placing the icon at 94% across the header bar puts the Guidanz menu icon at the exact same spot near the top-right corner!
+                </p>
+            </div>
+
+            <!-- DETAILED EXPLANATION CARD 4: DP DENSITY SIZING -->
+            <div class="explain-concept-card">
+                <div class="explain-concept-header">
+                    <span>📐 4. Density-Independent DP Sizing (`width_dp` & `height_dp`)</span>
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    <strong>Simple Explanation:</strong> Physical pixels on phone screens vary. A high-end phone has tiny, dense pixels, while a cheaper phone has large pixels. If an icon was set to a fixed 73px, it would look tiny on a 4K screen and giant on a lower-resolution screen!
+                </p>
+                <div class="formula-box">
+                    <strong>Simple DP Size Examples:</strong><br>
+                    - Google Pixel 4a (420 DPI): 28dp = 73 pixels<br>
+                    - Google Pixel 9a (480 DPI): 28dp = 84 pixels<br>
+                    - Galaxy Tab S9 (320 DPI): 28dp = 56 pixels
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0;">
+                    <strong>Why It Matters:</strong> Recording DP density units guarantees the Guidanz menu icon scales dynamically to look the exact same physical size across all phone screens!
+                </p>
+            </div>
+
+            <!-- DETAILED EXPLANATION CARD 5: LAYOUT CLASSIFICATION -->
+            <div class="explain-concept-card">
+                <div class="explain-concept-header">
+                    <span>🔀 5. Layout Classification Category &amp; Complete Android Taxonomy</span>
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    <strong>Where it comes from:</strong> You won't find <code>HEADER_REL</code> written directly inside raw Android XML files! Android XML dumps only give us class names, parent layout IDs, and bounding boxes. Our <strong>Extraction Engine infers &amp; calculates the Layout Classification</strong> by analyzing the XML parent container node and screen coordinates.
+                </p>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    <strong>Why Two Categories Matter:</strong> The classification determines which validation rule is applied in <strong>Step 4</strong> of the validation algorithm. Simple layouts use <strong>Placement Strategy Check</strong> (fixed DP, percentage, stretched spacing), while Dynamic layouts use <strong>Element Order Check</strong> (DOM sequence inside wrapping container).
+                </p>
+
+                <!-- TWO COLUMN LAYOUT CATEGORIES -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.25rem;">
+
+                    <!-- SIMPLE LAYOUTS COLUMN -->
+                    <div style="background: rgba(56, 189, 248, 0.08); border: 2px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 1.25rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(56, 189, 248, 0.2);">
+                            <span style="font-size: 1.1rem;">📌</span>
+                            <strong style="color: #38bdf8; font-size: 1rem;">Simple Layouts</strong>
+                            <span style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; margin-left: auto;">PLACEMENT CHECK</span>
+                        </div>
+                        <p style="color: #94a3b8; font-size: 0.82rem; margin: 0 0 0.75rem 0; line-height: 1.5;">
+                            Icon position does NOT move down or scroll left/right. Validated by checking <strong>HOW it is placed</strong> (fixed DP offset, percentage location, or stretched spacing).
+                        </p>
+
+                        <div class="mode-item-box" style="margin-bottom: 0.6rem;">
+                            <div class="mode-name">1. HEADER_REL (Header Relative)</div>
+                            <p><strong>Android View:</strong> <code>RelativeLayout</code> / <code>Toolbar</code> / <code>TopAppBar</code>. Element anchored to top header bar.</p>
+                        </div>
+
+                        <div class="mode-item-box" style="margin-bottom: 0.6rem;">
+                            <div class="mode-name">2. CARD_BODY_REL (Card Body Relative)</div>
+                            <p><strong>Android View:</strong> <code>CardView</code> / <code>MaterialCardView</code> / <code>Surface</code>. Anchored inside an internal content card box.</p>
+                        </div>
+
+                        <div class="mode-item-box" style="margin-bottom: 0.6rem;">
+                            <div class="mode-name">3. BOTTOM_NAV_REL (Bottom Nav Relative)</div>
+                            <p><strong>Android View:</strong> <code>BottomNavigationView</code> / <code>NavigationBar</code>. Fixed inside bottom navigation tab bar.</p>
+                        </div>
+
+                        <div class="mode-item-box">
+                            <div class="mode-name">4. FIXED_DP_MARGIN / PERCENTAGE_GUIDELINE</div>
+                            <p><strong>Android View:</strong> <code>ConstraintLayout</code> with fixed dp margins or percentage guidelines. Static positioning via developer-defined offsets.</p>
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC / WRAPPING LAYOUTS COLUMN -->
+                    <div style="background: rgba(234, 179, 8, 0.08); border: 2px solid rgba(234, 179, 8, 0.3); border-radius: 12px; padding: 1.25rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(234, 179, 8, 0.2);">
+                            <span style="font-size: 1.1rem;">🔄</span>
+                            <strong style="color: #fde047; font-size: 1rem;">Dynamic / Wrapping Layouts</strong>
+                            <span style="background: rgba(234, 179, 8, 0.2); color: #fef08a; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; margin-left: auto;">ORDER CHECK</span>
+                        </div>
+                        <p style="color: #94a3b8; font-size: 0.82rem; margin: 0 0 0.75rem 0; line-height: 1.5;">
+                            Layout wraps down or scrolls dynamically. Validated by checking <strong>Element Order</strong> (DOM element order &amp; sequence inside wrapping container).
+                        </p>
+
+                        <div class="mode-item-box" style="margin-bottom: 0.6rem;">
+                            <div class="mode-name">5. LIST_REL (List Row Relative)</div>
+                            <p><strong>Android View:</strong> <code>RecyclerView</code> / <code>ListView</code> / <code>LazyColumn</code>. Element repeats inside scrolling list rows.</p>
+                        </div>
+
+                        <div class="mode-item-box" style="margin-bottom: 0.6rem;">
+                            <div class="mode-name">6. FLEX_GRID (Responsive Wrap)</div>
+                            <p><strong>Android View:</strong> <code>FlexboxLayout</code> / <code>FlowRow</code>. Horizontal icons that wrap line-by-line when screen is narrow.</p>
+                        </div>
+
+                        <div class="mode-item-box" style="margin-bottom: 0.6rem;">
+                            <div class="mode-name">7. SLIDE_SHEET_OVERLAY (Sheet / Drawer)</div>
+                            <p><strong>Android View:</strong> <code>ModalBottomSheet</code> / <code>DrawerLayout</code>. Slide-out modal overlay anchored to screen edge.</p>
+                        </div>
+
+                        <div class="mode-item-box">
+                            <div class="mode-name">8. FAB_OVERLAY (Floating Overlay)</div>
+                            <p><strong>Android View:</strong> <code>FloatingActionButton</code> / <code>CoordinatorLayout</code>. Floating overlay at bottom-right viewport.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="formula-box" style="margin-top: 1.25rem;">
+                    <strong>For This Golden Data (Guidanz Menu Icon):</strong><br>
+                    Classification = <strong>SIMPLE → HEADER_REL</strong><br>
+                    Validation Rule = <strong>Placement Strategy Check</strong> (checking fixed DP offset / percentage location inside titleLayout parent)
+                </div>
+            </div>
+
+            <!-- DETAILED EXPLANATION CARD 6: BASELINE DISPLAY METADATA -->
+            <div class="explain-concept-card">
+                <div class="explain-concept-header">
+                    <span>📱 6. Baseline Display Metadata & Insets (`resolution`, `dpi`, `insets`)</span>
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0.75rem;">
+                    <strong>Simple Explanation:</strong> Every Android phone screen has system UI elements taking up space at the top and bottom: the top status clock/battery bar (76px inset) and bottom gesture bar (120px inset).
+                </p>
+                <div class="formula-box">
+                    <strong>Safe Screen Height Calculation:</strong><br>
+                    Net Screen Height = Full Height - Top Clock Bar - Bottom Gesture Bar<br>
+                    - Example: 1600px - 76px - 120px = <strong>1404 pixels Net App Screen</strong>
+                </div>
+                <p class="explanation-text" style="margin-bottom: 0;">
+                    <strong>Why It Matters:</strong> Stripping the top clock bar and bottom gesture bar ensures coordinate measurements reflect pure active app canvas space!
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

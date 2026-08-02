@@ -1,0 +1,4 @@
+node_modules/
+*.pdf
+generate-pdfs.js
+package-lock.json

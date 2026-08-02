@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 1: Golden Data Blueprint Specification & Extraction Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .golden-pillar-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .golden-pillar-card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
+            transform: translateY(-2px);
+        }
+        .golden-pillar-num {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+        }
+        .why-needed-box {
+            background: rgba(234, 179, 8, 0.08);
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            border-radius: 8px;
+            padding: 0.85rem;
+            margin-top: 1rem;
+            font-size: 0.88rem;
+            color: #fef08a;
+            line-height: 1.5;
+        }
+        .why-needed-box strong {
+            color: var(--warn-yellow);
+        }
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .step-roadmap-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+        .roadmap-step {
+            flex: 1;
+            min-width: 170px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .roadmap-step.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
+        }
+        .roadmap-step-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 0.35rem;
+        }
+        .roadmap-step-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+        .roadmap-arrow {
+            color: var(--accent-purple);
+            font-size: 1.25rem;
+            margin: 0 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- APP HEADER -->
+    <header class="app-header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-title">AndroidVerify AI</span>
+                    <span class="brand-subtitle">Step 1: Golden Data Specification & Recording Hub</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#analysis-pillars" class="nav-btn active"><span>📋</span> Required Fields Analysis</a>
+                <a href="#recorder-studio" class="nav-btn"><span>🎬</span> Live ADB Recorder</a>
+                <a href="#json-spec" class="nav-btn"><span>📄</span> JSON Structure</a>
+                <a href="#roadmap" class="nav-btn"><span>🗺</span> Validation Pipeline</a>
+                <a href="index.html" class="nav-btn" style="background: rgba(99,102,241,0.2); border: 1px solid var(--accent-indigo);"><span>🚀</span> Full 4-Gate Simulator</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                <span>STEP 1: GOLDEN DATA BLUEPRINT DESIGN & EXTRACTION</span>
+            </div>
+            <h1>Step 1: What ALL is Required in<br>Golden Data & Why?</h1>
+            <p class="hero-subtitle">
+                Designing the ultimate baseline specification for Android UI element positions. Discover every metadata field extracted from real Android Accessibility View Trees, how it is recorded, and why it is essential for cross-device layout verification.
+            </p>
+        </section>
+
+        <!-- ALGORITHM ROADMAP STEP 1 HIGHLIGHT -->
+        <section id="roadmap" class="section">
+            <div class="section-header">
+                <h2>🗺 Algorithm Execution Roadmap</h2>
+                <p>Golden Data is the fundamental starting point (Step 1) of our entire cross-device position validation engine.</p>
+            </div>
+
+            <div class="step-roadmap-wrapper">
+                <div class="roadmap-step active">
+                    <div class="roadmap-step-num">STEP 01 (CURRENT)</div>
+                    <div class="roadmap-step-title">Golden Data Specification & Extraction</div>
+                </div>
+                <span class="roadmap-arrow">➔</span>
+                <div class="roadmap-step">
+                    <div class="roadmap-step-num">STEP 02</div>
+                    <div class="roadmap-step-title">View Tree Hierarchy Parsing</div>
+                </div>
+                <span class="roadmap-arrow">➔</span>
+                <div class="roadmap-step">
+                    <div class="roadmap-step-num">STEP 03</div>
+                    <div class="roadmap-step-title">DP Sizing & Line Reflow Projection</div>
+                </div>
+                <span class="roadmap-arrow">➔</span>
+                <div class="roadmap-step">
+                    <div class="roadmap-step-num">STEP 04</div>
+                    <div class="roadmap-step-title">Parallel 4-Gate Validation Matrix</div>
+                </div>
+                <span class="roadmap-arrow">➔</span>
+                <div class="roadmap-step">
+                    <div class="roadmap-step-num">STEP 05</div>
+                    <div class="roadmap-step-title">Final Verdict & Diagnostic Logs</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PILLARS: WHAT ALL IS REQUIRED IN GOLDEN DATA -->
+        <section id="analysis-pillars" class="section">
+            <div class="section-header">
+                <h2>🔍 What ALL Components are Required in Golden Data? (The 7 Pillars)</h2>
+                <p>To validate an icon across hundreds of Android screen sizes and DPI densities without false errors, static images are NOT enough. Here is the complete list of required Golden Data fields and why each is mandatory.</p>
+            </div>
+
+            <div class="pillar-grid">
+                <!-- Pillar 1 -->
+                <div class="golden-pillar-card">
+                    <span class="golden-pillar-num">PILLAR 01</span>
+                    <div class="prop-icon">🆔</div>
+                    <h3>1. Android Resource ID & Class</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        The unique developer identifier assigned in Android XML or Jetpack Compose code.
+                    </p>
+                    <div class="prop-code" style="margin-top: 0.75rem;">
+                        "resource_id": "imageViewMenu",<br>
+                        "view_class": "android.widget.ImageView"
+                    </div>
+                    <div class="why-needed-box">
+                        <strong>💡 Why Required:</strong> Uniquely locates the target element inside the Android View Tree without relying on pixel coordinates that change across screens.
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="golden-pillar-card">
+                    <span class="golden-pillar-num">PILLAR 02</span>
+                    <div class="prop-icon">📦</div>
+                    <h3>2. Parent Container Anchor</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        The ID of the immediate parent layout container box holding the element (Header, Card, or RecyclerView List).
+                    </p>
+                    <div class="prop-code" style="margin-top: 0.75rem;">
+                        "parent_container_id": "txtvwMastheadTitle Container"
+                    </div>
+                    <div class="why-needed-box">
+                        <strong>💡 Why Required:</strong> Elements move relative to their parent container box, NOT the whole phone screen. Parent anchoring guarantees accurate relative offset calculation.
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="golden-pillar-card">
+                    <span class="golden-pillar-num">PILLAR 03</span>
+                    <div class="prop-icon">🎯</div>
+                    <h3>3. Container Rel Vector $(\Delta X_{\text{rel}}, \Delta Y_{\text{rel}})$</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        The exact percentage distance $(0.0 \to 1.0)$ of the element's center inside its parent container box.
+                    </p>
+                    <div class="prop-code" style="margin-top: 0.75rem;">
+                        "rel_x": 0.9403, "rel_y": 0.0975
+                    </div>
+                    <div class="why-needed-box">
+                        <strong>💡 Why Required:</strong> Allows projecting the exact expected position on larger or smaller target screens regardless of aspect ratio changes.
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="golden-pillar-card">
+                    <span class="golden-pillar-num">PILLAR 04</span>
+                    <div class="prop-icon">📐</div>
+                    <h3>4. DP Density Sizing Bounds</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Density-independent width and height in DP units (scaled from baseline physical pixels).
+                    </p>
+                    <div class="prop-code" style="margin-top: 0.75rem;">
+                        "width_dp": 28, "height_dp": 28
+                    </div>
+                    <div class="why-needed-box">
+                        <strong>💡 Why Required:</strong> Android scales DP units according to screen DPI. Recording DP guarantees the icon retains the exact physical size on 320 DPI, 420 DPI, and 480 DPI screens.
+                    </div>
+                </div>
+
+                <!-- Pillar 5 -->
+                <div class="golden-pillar-card">
+                    <span class="golden-pillar-num">PILLAR 05</span>
+                    <div class="prop-icon">🔀</div>
+                    <h3>5. Layout Constraint Flow Mode</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Classifies how the element behaves inside its layout: `HEADER_REL`, `LIST_REL`, `FAB_OVERLAY`, or `FLEX_GRID`.
+                    </p>
+                    <div class="prop-code" style="margin-top: 0.75rem;">
+                        "container_type": "header"
+                    </div>
+                    <div class="why-needed-box">
+                        <strong>💡 Why Required:</strong> Tells the validation engine if line wrapping is allowed (Flex Grid) or if floating overlays should anchor to viewport safe areas (FAB).
+                    </div>
+                </div>
+
+                <!-- Pillar 6 -->
+                <div class="golden-pillar-card">
+                    <span class="golden-pillar-num">PILLAR 06</span>
+                    <div class="prop-icon">📱</div>
+                    <h3>6. Baseline Device Metadata & Insets</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Baseline screen resolution, DPI density, status bar notch height (38px), and bottom gesture bar inset.
+                    </p>
+                    <div class="prop-code" style="margin-top: 0.75rem;">
+                        "golden_device": { "name": "Pixel 4a", "resolution": [720, 1600], "dpi": 420 }
+                    </div>
+                    <div class="why-needed-box">
+                        <strong>💡 Why Required:</strong> Provides the exact reference baseline to normalize physical pixels into safe viewport canvas space.
+                    </div>
+                </div>
+
+                <!-- Pillar 7 -->
+                <div class="golden-pillar-card">
+                    <span class="golden-pillar-num">PILLAR 07</span>
+                    <div class="prop-icon">🏷</div>
+                    <h3>7. Custom Description & Content Text</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Human-readable description tag and accessibility fallback text for clear diagnostic reporting.
+                    </p>
+                    <div class="prop-code" style="margin-top: 0.75rem;">
+                        "name": "Header Menu Button", "content_desc": "Main Navigation Menu"
+                    </div>
+                    <div class="why-needed-box">
+                        <strong>💡 Why Required:</strong> Provides friendly plain English names in automated test reports and acts as a fallback identifier if Resource IDs are modified in future app updates.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE GOLDEN DATA RECORDING STUDIO -->
+        <section id="recorder-studio" class="section">
+            <div class="section-header">
+                <h2>🎬 Live ADB Golden Data Recording Studio</h2>
+                <p>Connect your physical Android device via ADB, click any icon on the live screen mirror, and extract the 7 Golden Data Pillars instantly!</p>
+            </div>
+
+            <div class="studio-layout">
+                <!-- Device Screen & Selector Panel -->
+                <div class="studio-device-panel">
+                    <div class="device-picker-box">
+                        <label class="control-label" for="recordDeviceSelect">Connected Physical ADB Device:</label>
+                        <select id="recordDeviceSelect" class="select-input">
+                            <option value="">Searching for connected ADB devices...</option>
+                        </select>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                            <button id="refreshDevicesBtn" class="btn btn-secondary btn-sm" style="flex: 1;">🔄 Refresh ADB Devices</button>
+                            <button id="captureLiveScreenBtn" class="btn btn-primary btn-sm" style="flex: 1;">📸 Capture Live Screen</button>
+                        </div>
+                    </div>
+
+                    <div class="interactive-screen-wrapper">
+                        <div class="screen-instruction-pill">👉 Click any icon or element on the live screen below</div>
+                        
+                        <div class="recorder-mobile-frame">
+                            <div id="recorderScreenContent" class="recorder-screen-content">
+                                <!-- Live ADB Screencap & Overlay bounding boxes rendered here dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inspector & Naming Panel -->
+                <div class="studio-inspector-panel">
+                    <!-- Element Naming Box -->
+                    <div class="naming-card">
+                        <div class="naming-header">
+                            <h3>Element Naming & Blueprint Save</h3>
+                            <span id="clickedResIdBadge" class="naming-badge">resource_id: imageViewMenu</span>
+                        </div>
+                        <div class="naming-form">
+                            <div class="control-group">
+                                <label class="control-label" for="elementNameInput">Golden Element Name (Custom Description):</label>
+                                <input type="text" id="elementNameInput" class="text-input" value="Header Menu Button" placeholder="e.g. Header Menu Button, Back Arrow Icon...">
+                            </div>
+                            <button id="saveGoldenBtn" class="btn btn-primary">
+                                <span>💾</span> Save Golden Data Blueprint
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Extracted Properties Grid -->
+                    <div class="extracted-inspector-card">
+                        <div class="inspector-header">
+                            <span class="inspector-title">⚡ Live Extracted Golden Data Signature</span>
+                            <span id="extractedStatusPill" class="status-pill-extracted">LIVE SIGNATURE EXTRACTED</span>
+                        </div>
+                        <div class="extracted-fields-grid">
+                            <div class="extracted-field-item">
+                                <span class="field-label">Target Resource ID</span>
+                                <span id="expResId" class="field-val">imageViewMenu</span>
+                            </div>
+                            <div class="extracted-field-item">
+                                <span class="field-label">Android View Class</span>
+                                <span id="expClass" class="field-val">android.widget.ImageView</span>
+                            </div>
+                            <div class="extracted-field-item">
+                                <span class="field-label">Parent Container Anchor</span>
+                                <span id="expParent" class="field-val">txtvwMastheadTitle Container</span>
+                            </div>
+                            <div class="extracted-field-item">
+                                <span class="field-label">Container Rel Vector (ΔX, ΔY)</span>
+                                <span id="expVector" class="field-val">(0.9403, 0.0975)</span>
+                            </div>
+                            <div class="extracted-field-item">
+                                <span class="field-label">DP Density Size</span>
+                                <span id="expDpSize" class="field-val">28dp × 28dp (73px @ 420 DPI)</span>
+                            </div>
+                            <div class="extracted-field-item">
+                                <span class="field-label">Layout Constraint Mode</span>
+                                <span id="expFlowMode" class="field-val">HEADER_REL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saved Signatures Registry -->
+                    <div class="registry-card">
+                        <div class="registry-header">
+                            <span class="registry-title">⭐️ Saved Golden Signatures (<span id="savedCountText">3</span> Items)</span>
+                            <button id="copyJsonBtn" class="btn btn-secondary btn-sm">📋 Copy JSON Payload</button>
+                        </div>
+                        <div id="savedElementsList" class="saved-elements-list">
+                            <!-- Saved item chips rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON BLUEPRINT FILE SPECIFICATION -->
+        <section id="json-spec" class="section">
+            <div class="section-header">
+                <h2>📄 Complete Golden Data JSON Payload Structure</h2>
+                <p>The exact baseline JSON structure stored in <code>golden_signatures.json</code> containing all 7 extracted pillars.</p>
+            </div>
+
+            <div class="golden-json-card">
+                <div class="json-header">
+                    <div class="json-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span>Annotated Baseline Blueprint File</span>
+                    </div>
+                    <span class="file-tag">golden_signatures.json</span>
+                </div>
+                <pre class="json-body">
+{
+  <span class="json-key">"imageViewMenu"</span>: {
+    <span class="json-key">"name"</span>: <span class="json-str">"Header Menu Button"</span>,                 <span class="json-key">// Pillar 7: Custom Description Name</span>
+    <span class="json-key">"resource_id"</span>: <span class="json-str">"imageViewMenu"</span>,               <span class="json-key">// Pillar 1: Unique Android Resource ID</span>
+    <span class="json-key">"view_class"</span>: <span class="json-str">"android.widget.ImageView"</span>,       <span class="json-key">// Pillar 1: Android View Widget Class</span>
+    <span class="json-key">"container_type"</span>: <span class="json-str">"header"</span>,                  <span class="json-key">// Pillar 5: Layout Constraint Flow Mode</span>
+    <span class="json-key">"parent_container_id"</span>: <span class="json-str">"txtvwMastheadTitle Container"</span>, <span class="json-key">// Pillar 2: Parent ViewGroup Anchor</span>
+    <span class="json-key">"rel_x"</span>: <span class="json-num">0.9403</span>,                                 <span class="json-key">// Pillar 3: Relative X Vector Delta inside parent (94.03%)</span>
+    <span class="json-key">"rel_y"</span>: <span class="json-num">0.0975</span>,                                 <span class="json-key">// Pillar 3: Relative Y Vector Delta inside parent (9.75%)</span>
+    <span class="json-key">"width_dp"</span>: <span class="json-num">28</span>,                                   <span class="json-key">// Pillar 4: Density-Independent Width in DP</span>
+    <span class="json-key">"height_dp"</span>: <span class="json-num">28</span>,                                  <span class="json-key">// Pillar 4: Density-Independent Height in DP</span>
+    <span class="json-key">"golden_device"</span>: {                              <span class="json-key">// Pillar 6: Reference Baseline Device Specs</span>
+      <span class="json-key">"name"</span>: <span class="json-str">"Google Pixel 4a"</span>,
+      <span class="json-key">"resolution"</span>: [<span class="json-num">720</span>, <span class="json-num">1600</span>],
+      <span class="json-key">"dpi"</span>: <span class="json-num">420</span>,
+      <span class="json-key">"status_bar_inset_px"</span>: <span class="json-num">38</span>
+    }
+  }
+}
+                </pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>© 2026 AndroidVerify AI — Universal Android Cross-Device Icon Position Engine. Stack-Agnostic Validation for Native Android & Jetpack Compose.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

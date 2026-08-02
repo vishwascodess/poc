@@ -1,0 +1,141 @@
+{
+  "target1": {
+    "device_name": "Google Pixel 9a",
+    "serial": "192.168.1.12:39147",
+    "resolution": [
+      1080,
+      2424
+    ],
+    "results": [
+      {
+        "name": "Header Title (Cummins Guidanz)",
+        "resource_id": "txtvwMastheadTitle",
+        "is_hierarchical": false,
+        "expected": [
+          540,
+          236
+        ],
+        "actual": [
+          540,
+          225
+        ],
+        "delta": [
+          0,
+          11
+        ],
+        "iou": 0.639,
+        "confidence_score": 99.7,
+        "verdict": "PASS"
+      },
+      {
+        "name": "Menu Hamburger Icon",
+        "resource_id": "imageViewMenu",
+        "is_hierarchical": false,
+        "expected": [
+          1015,
+          236
+        ],
+        "actual": [
+          1026,
+          225
+        ],
+        "delta": [
+          11,
+          11
+        ],
+        "iou": 0.437,
+        "confidence_score": 99.4,
+        "verdict": "PASS"
+      },
+      {
+        "name": "Back Arrow Icon",
+        "resource_id": "imageViewBackArrow",
+        "is_hierarchical": false,
+        "expected": [
+          48,
+          236
+        ],
+        "actual": [
+          42,
+          225
+        ],
+        "delta": [
+          6,
+          11
+        ],
+        "iou": 0.523,
+        "confidence_score": 99.5,
+        "verdict": "PASS"
+      },
+      {
+        "name": "Region Selector Dropdown",
+        "resource_id": "txtvw_b1g_region_header",
+        "is_hierarchical": true,
+        "expected": [
+          516,
+          530
+        ],
+        "actual": [
+          519,
+          500
+        ],
+        "delta": [
+          3,
+          30
+        ],
+        "iou": 0.232,
+        "confidence_score": 99.1,
+        "verdict": "PASS"
+      },
+      {
+        "name": "List Item Left Icon",
+        "resource_id": "imgvw_b1g_accout_type",
+        "is_hierarchical": true,
+        "expected": [
+          114,
+          638
+        ],
+        "actual": [
+          92,
+          635
+        ],
+        "delta": [
+          22,
+          3
+        ],
+        "iou": 0.357,
+        "confidence_score": 99.3,
+        "verdict": "PASS"
+      },
+      {
+        "name": "List Item Right Chevron",
+        "resource_id": "txtvw_b1g_account_type_arrow",
+        "is_hierarchical": true,
+        "expected": [
+          1024,
+          668
+        ],
+        "actual": [
+          1035,
+          653
+        ],
+        "delta": [
+          11,
+          15
+        ],
+        "iou": 0.376,
+        "confidence_score": 99.3,
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "target2": {
+    "device_name": "Samsung Galaxy M56 5G",
+    "serial": "192.168.1.15:34915",
+    "resolution": [
+      1080,
+      2340
+    ],
+    "results": []
+  }
+}

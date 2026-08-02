@@ -1,0 +1,146 @@
+{
+  "txtvwMastheadTitle": {
+    "name": "Header Title (Cummins Guidanz)",
+    "resource_id": "txtvwMastheadTitle",
+    "container_type": "header",
+    "is_hierarchical": false,
+    "center_raw": [
+      360,
+      156
+    ],
+    "rel_x": 0.5,
+    "rel_y": 0.0975,
+    "golden_width": 720,
+    "golden_height": 1600
+  },
+  "imageViewMenu": {
+    "name": "Menu Hamburger Icon",
+    "resource_id": "imageViewMenu",
+    "container_type": "header",
+    "is_hierarchical": false,
+    "center_raw": [
+      677,
+      156
+    ],
+    "rel_x": 0.9402777777777778,
+    "rel_y": 0.0975,
+    "golden_width": 720,
+    "golden_height": 1600
+  },
+  "imageViewBackArrow": {
+    "name": "Back Arrow Icon",
+    "resource_id": "imageViewBackArrow",
+    "container_type": "header",
+    "is_hierarchical": false,
+    "center_raw": [
+      32,
+      156
+    ],
+    "rel_x": 0.044444444444444446,
+    "rel_y": 0.0975,
+    "golden_width": 720,
+    "golden_height": 1600
+  },
+  "txtvw_b1g_region_header": {
+    "name": "Region Selector Dropdown",
+    "resource_id": "txtvw_b1g_region_header",
+    "container_type": "body",
+    "is_hierarchical": true,
+    "center_raw": [
+      344,
+      385
+    ],
+    "rel_x": 0.4777777777777778,
+    "rel_y": 0.0675,
+    "golden_width": 720,
+    "golden_height": 1600
+  },
+  "imgvw_b1g_accout_type": {
+    "name": "List Item Left Icon",
+    "resource_id": "imgvw_b1g_accout_type",
+    "container_type": "list",
+    "is_hierarchical": true,
+    "center_raw": [
+      76,
+      493
+    ],
+    "rel_x": 0.10555555555555556,
+    "rel_y": -0.02,
+    "golden_width": 720,
+    "golden_height": 1600
+  },
+  "txtvw_b1g_account_type_arrow": {
+    "name": "List Item Right Chevron",
+    "resource_id": "txtvw_b1g_account_type_arrow",
+    "container_type": "list",
+    "is_hierarchical": true,
+    "center_raw": [
+      683,
+      523
+    ],
+    "rel_x": 0.9486111111111111,
+    "rel_y": 0.04,
+    "golden_width": 720,
+    "golden_height": 1600
+  },
+  "settings_button": {
+    "name": "Live Mic Icon",
+    "resource_id": "settings_button",
+    "view_class": "android.widget.ImageView",
+    "container_type": "header",
+    "parent_container_id": "Header Bar",
+    "rel_x": 0.887962962962963,
+    "rel_y": 0.733085808580858,
+    "width_dp": 28,
+    "height_dp": 28,
+    "golden_device": {
+      "name": "Pixel 9a",
+      "serial": "192.168.1.12:46335",
+      "resolution": [
+        1080,
+        2424
+      ],
+      "dpi": 420
+    }
+  },
+  "mic_icon": {
+    "name": "Live Mic Icon",
+    "resource_id": "mic_icon",
+    "view_class": "android.widget.ImageView",
+    "container_type": "header",
+    "parent_container_id": "Header Bar",
+    "rel_x": 0.7425925925925926,
+    "rel_y": 0.9203795379537953,
+    "width_dp": 28,
+    "height_dp": 28,
+    "golden_device": {
+      "name": "Pixel 9a",
+      "serial": "192.168.1.12:46335",
+      "resolution": [
+        1080,
+        2424
+      ],
+      "dpi": 420
+    }
+  },
+  "node_190_1680": {
+    "name": "playstotreicon",
+    "resource_id": "node_190_1680",
+    "view_class": "android.view.View",
+    "container_type": "list",
+    "parent_container_id": "rvwB1gSignOnType",
+    "rel_x": 0.1463,
+    "rel_y": 0.7565,
+    "width_dp": 26,
+    "height_dp": 26,
+    "golden_device": {
+      "name": "Pixel 9a",
+      "serial": "192.168.1.12:46335",
+      "resolution": [
+        1080,
+        2424
+      ],
+      "dpi": 420
+    }
+  }
+}
